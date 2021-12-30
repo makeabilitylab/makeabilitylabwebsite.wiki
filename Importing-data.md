@@ -33,7 +33,7 @@ Now, on a second computer, we can import that `dumped_data.json` file into Djang
 We need to first copy over the media dir into the Docker container.
 
 1. From your second computer's terminal, type `> docker cp ./media makeabilitylabwebsite_website_1:/code/.`, which will copy the `media` dir into the Docker container at `/code/.`
-2. Make sure the `media` dir and subdirs have appropriate permissions. I launched an interactive shell `docker exec -it makeabilitylabwebsite_website_1 bash` and then set all media to `chmod -R 777` (but probably could use `chmod -R 755`)
+2. Make sure the `media` dir and subdirs have appropriate permissions. I launched an interactive shell `docker exec -it makeabilitylabwebsite_website_1 bash` and then set all media to `chmod -R 777` (but probably could use `chmod -R 755`). If you get an `Operation not permitted` error, you'll need to first switch to sudo user (e.g., `> su` command)
 3. In the interactive shell, you can also check that the contents have been copied over correctly
 
 ## 2. Importing the database data
