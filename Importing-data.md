@@ -40,7 +40,42 @@ We need to first copy over the media dir into the Docker container.
 Finally, we can import the `dumped_data.json` file:
 
 1. First, launch an interactive shell. From your second computer's terminal, type: `> docker exec -it makeabilitylabwebsite_website_1 bash`
-2. From within this shell, type `$ python manage.py loaddata dumped_data.json` and it should work.
+2. From within this shell, type `$ python manage.py loaddata dumped_data.json` and it should work. Update: I just tried this again and the command failed with a permissions issue (see below), so I had to rerun the command with sudo permissions: 
+```
+No need to save, the thumbnail '/code/media/talks/images/Social_Fabrics_Designing_Wearable_Electronics_Textiles_for_Interaction_Introspection_and_Inquiry.jpg' already exists!
+Traceback (most recent call last):
+  File "manage.py", line 10, in <module>
+    execute_from_command_line(sys.argv)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/__init__.py", line 381, in execute_from_command_line
+    utility.execute()
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/__init__.py", line 375, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/base.py", line 316, in run_from_argv
+    self.execute(*args, **cmd_options)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/base.py", line 353, in execute
+    output = self.handle(*args, **options)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/commands/loaddata.py", line 72, in handle
+    self.loaddata(fixture_labels)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/commands/loaddata.py", line 113, in loaddata
+    self.load_label(fixture_label)
+  File "/usr/local/lib/python3.8/site-packages/django/core/management/commands/loaddata.py", line 177, in load_label
+    obj.save(using=self.using)
+  File "/usr/local/lib/python3.8/site-packages/django/core/serializers/base.py", line 222, in save
+    getattr(self.object, accessor_name).set(object_list)
+  File "/usr/local/lib/python3.8/site-packages/django/db/models/fields/related_descriptors.py", line 997, in set
+    self.add(*new_objs)
+  File "/usr/local/lib/python3.8/site-packages/django/db/models/fields/related_descriptors.py", line 926, in add
+    self._add_items(self.source_field_name, self.target_field_name, *objs)
+  File "/usr/local/lib/python3.8/site-packages/django/db/models/fields/related_descriptors.py", line 1099, in _add_items
+    signals.m2m_changed.send(
+  File "/usr/local/lib/python3.8/site-packages/django/dispatch/dispatcher.py", line 173, in send
+    return [
+  File "/usr/local/lib/python3.8/site-packages/django/dispatch/dispatcher.py", line 174, in <listcomp>
+    (receiver, receiver(signal=self, sender=sender, **named))
+  File "/code/website/models/talk.py", line 108, in update_file_name_talks
+    os.rename(initial_path, new_path)
+PermissionError: [Errno 13] Permission denied: '/code/media/talks/Social_Fabrics_Designing_Wearable_Electronics_Textiles_for_Interaction_Introspection_and_Inquiry.pdf' -> '/code/media/talks/Froehlich_SocialFabricsDesigningWearableElectronicsTextilesForInteractionIntrospectionAndInquiry_2016.pdf'
+```
 
 Here's an example:
 
