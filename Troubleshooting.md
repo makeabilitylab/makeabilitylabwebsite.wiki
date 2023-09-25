@@ -67,6 +67,18 @@ I had to rerun `docker build . -t make_lab` and that broke things again.
 
 So, I ended up opening up a new terminal inside the Docker container as root and resetting the directory permissions (from [Stackoverflow](https://stackoverflow.com/a/49529946/388117)):
 
+You need the Docker container id to create a sudo shell:
+
+```
+> docker ps
+jonf@jonfhome:~$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS              PORTS                      NAMES
+eee162a179fd   makeabilitylabwebsite-website   "./docker-entrypoint…"   19 minutes ago   Up About a minute   127.0.0.1:8571->8000/tcp   makeabilitylabwebsite-website-1
+4eddc3e71cd8   postgres                        "docker-entrypoint.s…"   3 days ago       Up About a minute   0.0.0.0:51733->5432/tcp    makeabilitylabwebsite-db-1
+```
+
+Then use that container ID (in this case `eee162a179fd`) below:
+
 ```
 > docker exec -u root -t -i container_id /bin/bash
 root@c6ee57d8d824:/code# chmod -R 777 media
