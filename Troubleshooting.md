@@ -80,7 +80,7 @@ eee162a179fd   makeabilitylabwebsite-website   "./docker-entrypoint…"   19 min
 Then use that container ID (in this case `eee162a179fd`) below:
 
 ```
-> docker exec -u root -t -i container_id /bin/bash
+> docker exec -it -u root eee162a179fd /bin/bash
 root@c6ee57d8d824:/code# chmod -R 777 media
 ```
 
