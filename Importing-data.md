@@ -106,3 +106,42 @@ Installed 189 object(s) from 1 fixture(s)
 I already have a SQL dump that Matt made, so these notes are assuming you already have a dump.
 
 Note: you need to perform this step before following the dev install directions.
+
+So, we want to create a fresh DB instance that is then populated by our .sql dump.
+
+## With Makeability Lab Django and DB Running
+I first started on a machine that already had the `makeabilitylabwebsite` container and the `website-1` and `db-1` images. I wanted to see if I could create a docker-compose simply aimed at connecting to the db.
+
+First, I made my own docker file called `docker-compose-db-only.yml`. 
+
+I ran this file from Ubuntu by calling `docker-compose -f docker-compose-db-only.yml up"
+
+From another Ubuntu terminal, I created an interactive shell into that instance: `docker exec -it makeabilitylabwebsite-db-1 bash` (but the name could be different)
+
+From the Docker shell, I ran `psql makeability admin`:
+
+```
+root@327457f1fad7:/# psql makeability admin
+psql (16.0 (Debian 16.0-1.pgdg120+1))
+Type "help" for help.
+```
+
+Then, I executed `\dt` to see the tables:
+makeability=# \dt
+
+```
+                       List of relations
+ Schema |                 Name                  | Type  | Owner
+--------+---------------------------------------+-------+-------
+ public | django_admin_log                      | table | admin
+ public | django_content_type                   | table | admin
+ public | django_migrations                     | table | admin
+ public | django_session                        | table | admin
+ public | easy_thumbnails_source                | table | admin
+ public | easy_thumbnails_thumbnail             | table | admin
+ public | easy_thumbnails_thumbnaildimensions   | table | admin
+ public | website_banner                        | table | admin
+ public | website_keyword                       | table | admin
+ public | website_news                          | table | admin
+ public | website_news_project                  | table | admin
+```
