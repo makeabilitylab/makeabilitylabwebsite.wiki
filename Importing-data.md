@@ -148,7 +148,7 @@ makeability=# \dt
 
 Now, I am going to completely delete/remove the `makeabilitylabwebsite` container and the `website-1` and `db-1` images. And try this step over!
 
-So, now I'm rerunning from Ubuntu:
+So, now I'm rerunning `docker-compose -f docker-compose-db-only.yml up` from Ubuntu:
 
 ```
 jonf@jonfhome:~/makeabilitylabwebsite$ docker-compose -f docker-compose-db-only.yml up
@@ -188,3 +188,130 @@ makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.816 UTC [1] LOG:  listening on
 makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.819 UTC [64] LOG:  database system was shut down at 2023-09-30 13:05:53 UTC
 makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.823 UTC [1] LOG:  database system is ready to accept connections
 ```
+
+From another Ubuntu terminal, I created an interactive shell into that instance: `docker exec -it makeabilitylabwebsite-db-1 bash` (but the name could be different)
+
+```
+root@327457f1fad7:/var/lib/postgresql/data# jonf@jonfhome:~$ docker exec -it makeabilitylabwebsite-db-1 bash
+root@ccd87abc9e1c:/#
+```
+
+From the Docker shell, I ran `psql makeability admin`:
+
+```
+root@327457f1fad7:/# psql makeability admin
+psql (16.0 (Debian 16.0-1.pgdg120+1))
+Type "help" for help.
+```
+
+But now when we run `\dt`, we are expecting no schema or data:
+```
+makeability=# \dt
+Did not find any relations.
+makeability=#
+```
+
+OK, let's quit out of psql with `\q` and get back to the interactive shell. Move to the app dir, which we exposed in our `volumes:` part of docker-compose:
+
+```
+root@ccd87abc9e1c:/usr/app# pwd
+/usr/app
+root@ccd87abc9e1c:/usr/app# ls -al
+total 1648
+drwxr-xr-x 16 1000 1000    4096 Sep 30 13:20 .
+drwxr-xr-x  1 root root    4096 Sep 30 13:16 ..
+drwxr-xr-x  2 1000 1000    4096 Sep 15 23:24 auto-deploy
+drwxr-xr-x  2 1000 1000    4096 Sep 15 23:24 db
+drwxr-xr-x  2 1000 1000    4096 Sep 15 23:24 design
+-rw-r--r--  1 1000 1000     561 Sep 30 13:16 docker-compose-db-only.yml
+-rw-r--r--  1 1000 1000    1218 Sep 30 12:22 docker-compose-local-dev.yml
+-rw-r--r--  1 1000 1000     988 Sep 29 00:48 docker-compose.yml
+-rwxr-xr-x  1 1000 1000    2755 Sep 30 12:22 docker-entrypoint.sh
+-rw-r--r--  1 1000 1000 1541363 Sep 27 00:20 makeabilitylab-test-dump.sql
+```
+
+Note that one file in there is `makeabilitylab-test-dump.sql`. Let's try to import this sql file into PostgreSQL.
+
+So, then I ran: `psql -U admin -d makeability -f makeabilitylab-test-dump.sql` and it appeared to work:
+
+```
+root@ccd87abc9e1c:/usr/app# psql -U admin -d makeability -f makeabilitylab-test-dump.sql
+SET
+SET
+SET
+psql:makeabilitylab-test-dump.sql:14: ERROR:  role "admin" already exists
+ALTER ROLE
+You are now connected to database "template1" as user "admin".
+SET
+SET
+SET
+SET
+SET
+ set_config
+------------
+
+(1 row)
+
+SET
+SET
+SET
+SET
+ALTER SCHEMA
+...
+You are now connected to database "postgres" as user "admin".
+SET
+SET
+SET
+SET
+SET
+ set_config
+------------
+
+(1 row)
+
+SET
+SET
+SET
+SET
+ALTER SCHEMA
+REVOKE
+GRANT
+```
+
+To verify, I reconnected to the database and tried to list the tables:
+
+```
+root@ccd87abc9e1c:/usr/app# psql makeability admin
+psql (16.0 (Debian 16.0-1.pgdg120+1))
+Type "help" for help.
+
+makeability=# \dt
+                       List of relations
+ Schema |                 Name                  | Type  | Owner
+--------+---------------------------------------+-------+-------
+ public | auth_group                            | table | admin
+ ...
+ public | django_admin_log                      | table | admin
+ public | django_content_type                   | table | admin
+ public | django_migrations                     | table | admin
+ public | django_session                        | table | admin
+ public | easy_thumbnails_source                | table | admin
+ public | easy_thumbnails_thumbnail             | table | admin
+ public | easy_thumbnails_thumbnaildimensions   | table | admin
+ public | website_banner                        | table | admin
+ public | website_poster                        | table | admin
+ public | website_poster_authors                | table | admin
+ public | website_poster_projects               | table | admin
+ ...
+ public | website_talk_speakers                 | table | admin
+ public | website_video                         | table | admin
+ (43 rows)
+```
+
+
+
+
+
+
+
+
