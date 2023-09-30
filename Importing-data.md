@@ -104,3 +104,5 @@ Installed 189 object(s) from 1 fixture(s)
 
 # Manually exporting sql and importing
 I already have a SQL dump that Matt made, so these notes are assuming you already have a dump.
+
+Note: you need to perform this step before following the dev install directions.
