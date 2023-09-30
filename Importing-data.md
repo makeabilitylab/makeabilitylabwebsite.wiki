@@ -308,6 +308,39 @@ makeability=# \dt
  (43 rows)
 ```
 
+Previously, I had zipped up the `/media` directory on `makeabilitylab-test`, which has all of the publications, talk files, images, etc. This zipped file was 25 GB due to the large .pptx files. I removed these and the smaller zipped file is 1GB: [www-test-no-talk-files.zip](https://www.dropbox.com/scl/fi/iheyf1ze404pvqmod6wyk/www-test-no-talk-files.zip?rlkey=0eq293i91md6574a09jv5gdsl&dl=0). I unzipped this file and copied the data into the media directory (I did this using Windows because I have the Ubuntu filesystem mapped):
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite/media$ pwd
+/home/jonf/makeabilitylabwebsite/media
+jonf@jonfhome:~/makeabilitylabwebsite/media$ ls -al
+total 272
+drwxrwxrwx 10 jonf jonf   4096 Sep 30 06:42 .
+drwxr-xr-x 17 jonf jonf   4096 Sep 30 06:29 ..
+drwxr-xr-x  2 jonf jonf  16384 Sep 30 06:41 banner
+drwxr-xr-x  2 jonf jonf   4096 Sep 30 06:41 bibtex
+drwxrwxrwx  3 jonf jonf   4096 Sep 15 16:24 images
+drwxr-xr-x  2 jonf jonf  32768 Sep 30 06:41 news
+drwxr-xr-x  4 jonf jonf 163840 Sep 30 06:41 person
+-rw-r--r--  1 jonf jonf   3612 Dec 30  2021 policy.xml
+drwxr-xr-x  3 jonf jonf   4096 Sep 30 06:41 projects
+drwxr-xr-x  3 jonf jonf  20480 Sep 30 06:41 publications
+-rw-r--r--  1 jonf jonf     27 Mar  9  2022 robots.txt
+drwxr-xr-x  3 jonf jonf   4096 Sep 30 06:42 talks
+-rw-r--r--  1 jonf jonf     20 Dec 15  2017 test.txt
+```
+
+Now, I'm gonna try to run the regular docker-compose and see if we can get this to work!
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker-compose -f docker-compose-local-dev.yml up
+```
+
+And amazingly, it worked and has our content!
+![image](https://github.com/makeabilitylab/makeabilitylabwebsite/assets/1621749/ec7fc411-6632-4062-ab41-479c296ab661)
+
+I now want to replicate on my Mac!
+
 
 
 
