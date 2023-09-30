@@ -212,8 +212,31 @@ Did not find any relations.
 makeability=#
 ```
 
-OK, let's quit out of psql with `\q` and get back to the interactive shell. Move to the app dir, which we exposed in our `volumes:` part of docker-compose:
+OK, let's quit out of psql with `\q` and get back to the interactive shell. 
 
+Move to the app dir by `cd usr/app`, which we exposed in our `volumes:` 
+
+```
+root@e11a3117ad94:/# pwd
+/
+
+root@e11a3117ad94:/# cd usr/app
+root@e11a3117ad94:/usr/app# ls -al
+total 1592
+drwxr-xr-x 32 root root    1024 Sep 30 17:52 .
+drwxr-xr-x  1 root root    4096 Sep 30 17:56 ..
+drwxr-xr-x  6 root root     192 Nov  4  2022 auto-deploy
+...
+-rw-r--r--  1 root root 1541363 Sep 27 00:20 makeabilitylab-test.sql
+drwxr-xr-x  5 root root     160 Sep 28 23:34 makeabilitylabwebsite
+-rw-r--r--  1 root root     257 Oct 31  2022 manage.py
+drwxr-xr-x 12 root root     384 Sep 29 20:14 media
+...
+drwxr-xr-x  3 root root      96 Nov  4  2022 .vscode
+drwxr-xr-x 20 root root     640 Sep 29 19:44 website
+```
+
+Double check you're in the right dir:
 ```
 root@ccd87abc9e1c:/usr/app# pwd
 /usr/app
