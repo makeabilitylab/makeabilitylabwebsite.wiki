@@ -251,19 +251,21 @@ drwxr-xr-x  2 1000 1000    4096 Sep 15 23:24 design
 -rw-r--r--  1 1000 1000    1218 Sep 30 12:22 docker-compose-local-dev.yml
 -rw-r--r--  1 1000 1000     988 Sep 29 00:48 docker-compose.yml
 -rwxr-xr-x  1 1000 1000    2755 Sep 30 12:22 docker-entrypoint.sh
--rw-r--r--  1 1000 1000 1541363 Sep 27 00:20 makeabilitylab-test-dump.sql
+-rw-r--r--  1 1000 1000 1541363 Sep 27 00:20 makeabilitylab-test.sql
 ```
 
-Note that one file in there is `makeabilitylab-test-dump.sql`. Let's try to import this sql file into PostgreSQL.
+Note that one file in there is `makeabilitylab-test.sql`. You can download this [file from Dropbox](https://www.dropbox.com/scl/fi/q192ix52yj27dy7exkh0c/makeabilitylab-test.sql?rlkey=girpsg5h2kl88gn46fhtw7jvo&dl=0) and move it to this dir.
 
-So, then I ran: `psql -U admin -d makeability -f makeabilitylab-test-dump.sql` and it appeared to work:
+Let's try to import this sql file into PostgreSQL.
+
+So, then I ran: `psql -U admin -d makeability -f makeabilitylab-test.sql` and it appeared to work:
 
 ```
-root@ccd87abc9e1c:/usr/app# psql -U admin -d makeability -f makeabilitylab-test-dump.sql
+root@ccd87abc9e1c:/usr/app# psql -U admin -d makeability -f makeabilitylab-test.sql
 SET
 SET
 SET
-psql:makeabilitylab-test-dump.sql:14: ERROR:  role "admin" already exists
+psql:makeabilitylab-test.sql:14: ERROR:  role "admin" already exists
 ALTER ROLE
 You are now connected to database "template1" as user "admin".
 SET
