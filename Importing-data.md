@@ -146,6 +146,7 @@ makeability=# \dt
  public | website_news_project                  | table | admin
 ```
 
+## From fresh
 Now, I am going to completely delete/remove the `makeabilitylabwebsite` container and the `website-1` and `db-1` images. And try this step over!
 
 So, now I'm rerunning `docker-compose -f docker-compose-db-only.yml up` from Ubuntu:
