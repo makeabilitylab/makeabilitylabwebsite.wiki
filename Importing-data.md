@@ -127,9 +127,9 @@ Type "help" for help.
 ```
 
 Then, I executed `\dt` to see the tables:
-makeability=# \dt
 
 ```
+makeability=# \dt
                        List of relations
  Schema |                 Name                  | Type  | Owner
 --------+---------------------------------------+-------+-------
@@ -144,4 +144,47 @@ makeability=# \dt
  public | website_keyword                       | table | admin
  public | website_news                          | table | admin
  public | website_news_project                  | table | admin
+```
+
+Now, I am going to completely delete/remove the `makeabilitylabwebsite` container and the `website-1` and `db-1` images. And try this step over!
+
+So, now I'm rerunning from Ubuntu:
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker-compose -f docker-compose-db-only.yml up
+
+[+] Running 14/14
+ ✔ db 13 layers [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿]      0B/0B      Pulled                                                                                                                                                11.1s
+   ✔ a803e7c4b030 Pull complete                                                                                                                                                                        1.7s
+   ✔ 009c876521a0 Pull complete                                                                                                                                                                        0.4s
+   ✔ 9c412905cca2 Pull complete                                                                                                                                                                        0.8s
+   ✔ 6463d4bf467a Pull complete                                                                                                                                                                        1.0s
+   ✔ bd8b983728ed Pull complete                                                                                                                                                                        1.8s
+   ✔ febc167f3560 Pull complete                                                                                                                                                                        1.6s
+   ✔ d73c81c4ade3 Pull complete                                                                                                                                                                        2.0s
+   ✔ 34b3b0ac6e9e Pull complete                                                                                                                                                                        2.1s
+   ✔ 9bd86d074f4e Pull complete                                                                                                                                                                        5.3s
+   ✔ 406f63329750 Pull complete                                                                                                                                                                        2.4s
+   ✔ ec40772694b7 Pull complete                                                                                                                                                                        9.1s
+   ✔ 7d3dfa1637e9 Pull complete                                                                                                                                                                        2.9s
+   ✔ e217ca41159f Pull complete                                                                                                                                                                        3.0s
+[+] Running 2/2
+ ✔ Network makeabilitylabwebsite_default  Created                                                                                                                                                      0.0s
+ ✔ Container makeabilitylabwebsite-db-1   Created                                                                                                                                                      0.1s
+Attaching to makeabilitylabwebsite-db-1
+makeabilitylabwebsite-db-1  | The files belonging to this database system will be owned by user "postgres".
+makeabilitylabwebsite-db-1  | This user must also own the server process.
+makeabilitylabwebsite-db-1  |
+makeabilitylabwebsite-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+makeabilitylabwebsite-db-1  | The default database encoding has accordingly been set to "UTF8".
+makeabilitylabwebsite-db-1  | The default text search configuration will be set to "english".
+...
+makeabilitylabwebsite-db-1  | PostgreSQL init process complete; ready for start up.
+makeabilitylabwebsite-db-1  |
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.812 UTC [1] LOG:  starting PostgreSQL 16.0 (Debian 16.0-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.813 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.813 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.816 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.819 UTC [64] LOG:  database system was shut down at 2023-09-30 13:05:53 UTC
+makeabilitylabwebsite-db-1  | 2023-09-30 13:05:53.823 UTC [1] LOG:  database system is ready to accept connections
 ```
