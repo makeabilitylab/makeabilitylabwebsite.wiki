@@ -1,8 +1,9 @@
+There are two ways to export/import Django data: (1) using Django's ([`dumpdata`](https://docs.djangoproject.com/en/4.0/ref/django-admin/#dumpdata)) and ([`loaddata`](https://docs.djangoproject.com/en/4.0/ref/django-admin/#django-admin-loaddata)) and (2) manually exporting/importing the PostgreSQL. The latter seems to work way better and more reliably. So, that's what I recommend!
+
+# Using Django's dumpdata and loaddata
 Django makes it relatively easy to dump a database from one computer ([`dumpdata`](https://docs.djangoproject.com/en/4.0/ref/django-admin/#dumpdata)) and reload it on another ([`loaddata`](https://docs.djangoproject.com/en/4.0/ref/django-admin/#django-admin-loaddata)). This is useful and important for testing and bootstrapping your local development environment. 
 
 Because so much of the Makeability Lab website relies on artifacts (like PDF and PowerPoint files as well as thumbnails), it's not sufficient to just dump/load the database. We must also copy these files (stored in `/code/media`) from the exporting computer to the importing computer. I'll walk through everything below.
-
-# Using Django's dumpdata and loaddata
 
 ## Dumping the data
 
@@ -365,7 +366,7 @@ jonf@jonfhome:~/makeabilitylabwebsite$ docker-compose -f docker-compose-local-de
 And amazingly, it worked and has our content!
 ![image](https://github.com/makeabilitylab/makeabilitylabwebsite/assets/1621749/ec7fc411-6632-4062-ab41-479c296ab661)
 
-I now want to replicate on my Mac!
+And I just successfully replicated this on Mac.
 
 
 
