@@ -1,3 +1,17 @@
+## Run Docker as root to install some packages
+Sometimes, you have to run an interactive shell as root into the Docker container to install certain packages.
+
+First, from Ubuntu (WSL2), run `docker ps` (e.g., `jonf@jonfhome:~/makeabilitylabwebsite$ docker ps`):
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED       STATUS       PORTS                      NAMES
+3a590ba5ba3c   makeabilitylabwebsite-website   "./docker-entrypoint…"   2 weeks ago   Up 8 hours   127.0.0.1:8571->8000/tcp   makeabilitylabwebsite-website-1
+45385f23b4f6   postgres:16                     "docker-entrypoint.s…"   2 weeks ago   Up 8 hours   0.0.0.0:50892->5432/tcp    makeabilitylabwebsite-db-1
+```
+
+Then run the interactive shell as root: `docker exec -it -u root 3a590ba5ba3c /bin/bash`
+
 ## Cannot start service website: OCI runtime create failed
 If you receive an error like this
 
