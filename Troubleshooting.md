@@ -12,6 +12,38 @@ CONTAINER ID   IMAGE                           COMMAND                  CREATED 
 
 Then run the interactive shell as root: `docker exec -it -u root 3a590ba5ba3c /bin/bash`
 
+## ModuleNotFoundError: No module named...
+If you receive a ModuleNotFoundError like `ModuleNotFoundError: No module named 'sortedm2m_filter_horizontal_widget'` then the `requirements.txt` is not being fully executed. You can solve this manually by running an interactive shell into the container as root and manually installing the missing module into the container.
+
+First, open `requirements.txt` in the root folder of `makeabilitylabwebsite`. Figure out which version of the missing module to get. In this case, it's `django-sortedm2m-filter-horizontal-widget==2.0.1`
+
+Second, open up an interactive shell as root `docker exec -it -u root 3a590ba5ba3c /bin/bash`
+
+Third, install the missing module: `pip3 install django-sortedm2m-filter-horizontal-widget==2.0.1`
+
+Here's the output for the above:
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED         STATUS         PORTS                      NAMES
+00496813ffb5   makeabilitylabwebsite-website   "./docker-entrypoint…"   7 minutes ago   Up 7 minutes   127.0.0.1:8571->8000/tcp   makeabilitylabwebsite-website-1
+fd509ce466df   postgres:16                     "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes   0.0.0.0:6543->5432/tcp     makeabilitylabwebsite-db-1
+jonf@jonfhome:~/makeabilitylabwebsite$ docker exec -it -u root 00496813ffb5 /bin/bash
+root@00496813ffb5:/code# pip3 install django-sortedm2m-filter-horizontal-widget==2.0.1
+Collecting django-sortedm2m-filter-horizontal-widget==2.0.1
+  Obtaining dependency information for django-sortedm2m-filter-horizontal-widget==2.0.1 from https://files.pythonhosted.org/packages/5b/9e/169586846c827509387c0f5bfb454c385c3a7ca67d10daa2d30af8f10512/django_sortedm2m_filter_horizontal_widget-2.0.1-py3-none-any.whl.metadata
+  Downloading django_sortedm2m_filter_horizontal_widget-2.0.1-py3-none-any.whl.metadata (2.0 kB)
+Requirement already satisfied: django-sortedm2m<4.0.0,>=3.1.1 in /usr/local/lib/python3.11/site-packages (from django-sortedm2m-filter-horizontal-widget==2.0.1) (3.1.1)
+Downloading django_sortedm2m_filter_horizontal_widget-2.0.1-py3-none-any.whl (41 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.9/41.9 kB 1.6 MB/s eta 0:00:00
+Installing collected packages: django-sortedm2m-filter-horizontal-widget
+Successfully installed django-sortedm2m-filter-horizontal-widget-2.0.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 23.2.1 -> 23.3.1
+[notice] To update, run: pip install --upgrade pip
+```
+
+
 ## Cannot start service website: OCI runtime create failed
 If you receive an error like this
 
