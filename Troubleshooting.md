@@ -44,7 +44,7 @@ Then the line endings in the shell script are set to CRLF rather than LF (see [S
 
 To fix this, open `docker-entrypoint.sh` in VSCode and set the line endings to LF.
 
-## WSL2
+## PermissionError: [Errno 13] Permission denied: '/code/media/debug.log' error on localhost
 If you receive a `PermissionError: [Errno 13] Permission denied: '/code/media/debug.log'` error on localhost, see this [StackOverflow post](https://stackoverflow.com/questions/69575151/permissionerror-errno-13-permission-denied-on-windows-with-wsl2-and-docker).
 
 ```
