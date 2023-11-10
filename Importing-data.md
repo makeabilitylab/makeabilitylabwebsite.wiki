@@ -149,9 +149,24 @@ makeability=# \dt
 Then actually make the dump:
 
 ```
-pg_dump -U admin -d makeability -f makeabilitylab-test.sql
+pg_dump -U admin -d makeability -f makeabilitylab-test-nov10.sql
 ```
 
+You can verify that the dump succeeded (or at least created the file):
+
+```
+root@fd509ce466df:/# ls -al
+total 1492
+drwxr-xr-x   1 root root    4096 Nov 10 14:24 .
+drwxr-xr-x   1 root root    4096 Nov 10 14:24 ..
+lrwxrwxrwx   1 root root       7 Sep 19 00:00 bin -> usr/bin
+drwxr-xr-x   2 root root    4096 Sep 29 17:08 docker-entrypoint-initdb.d
+drwxr-xr-x   1 root root    4096 Oct 27 12:01 etc
+drwxr-xr-x   2 root root    4096 Jul 14 16:00 home
+-rw-r--r--   1 root root 1460968 Nov 10 14:24 makeabilitylab-test-nov10.sql
+```
+
+Now, finally, we have to get this file out into your OS filesystem.
 
 ## With Makeability Lab Django and DB Running
 I already have a SQL dump that Matt made, so these notes are assuming you already have a dump.
