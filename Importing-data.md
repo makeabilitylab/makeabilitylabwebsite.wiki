@@ -108,13 +108,58 @@ Installed 189 object(s) from 1 fixture(s)
 ```
 
 # Manually exporting sql and importing
+
+## Exporting the data
+To export the data, you must have your Docker containers running (at least the database one).
+
+First, connect to the Docker database container. To do so, you need to know the CONTAINER ID. So, from your command line, run `docker ps`:
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED       STATUS      PORTS                      NAMES
+00496813ffb5   makeabilitylabwebsite-website   "./docker-entrypoint…"   2 weeks ago   Up 3 days   127.0.0.1:8571->8000/tcp   makeabilitylabwebsite-website-1
+fd509ce466df   postgres:16                     "docker-entrypoint.s…"   2 weeks ago   Up 3 days   0.0.0.0:6543->5432/tcp     makeabilitylabwebsite-db-1
+```
+
+Then run an interactive shell into that db container:
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker exec -it -u root fd509ce466df  /bin/bash
+```
+
+Then verify that you can connect to the database:
+
+```
+root@fd509ce466df:/# psql makeability admin
+psql (16.0 (Debian 16.0-1.pgdg120+1))
+Type "help" for help.
+
+makeability=# \dt
+                       List of relations
+ Schema |                 Name                  | Type  | Owner
+--------+---------------------------------------+-------+-------
+ public | auth_group                            | table | admin
+ public | auth_group_permissions                | table | admin
+ public | auth_permission                       | table | admin
+ public | auth_user                             | table | admin
+ public | auth_user_groups                      | table | admin
+ public | auth_user_user_permissions            | table | admin
+```
+
+Then actually make the dump:
+
+```
+pg_dump -U admin -d makeability -f makeabilitylab-test.sql
+```
+
+
+## With Makeability Lab Django and DB Running
 I already have a SQL dump that Matt made, so these notes are assuming you already have a dump.
 
 Note: you need to perform this step before following the dev install directions.
 
 So, we want to create a fresh DB instance that is then populated by our .sql dump.
 
-## With Makeability Lab Django and DB Running
 I first started on a machine that already had the `makeabilitylabwebsite` container and the `website-1` and `db-1` images. I wanted to see if I could create a docker-compose simply aimed at connecting to the db.
 
 First, I made my own docker file called `docker-compose-db-only.yml`. 
