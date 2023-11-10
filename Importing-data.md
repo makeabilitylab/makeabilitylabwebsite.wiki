@@ -166,7 +166,20 @@ drwxr-xr-x   2 root root    4096 Jul 14 16:00 home
 -rw-r--r--   1 root root 1460968 Nov 10 14:24 makeabilitylab-test-nov10.sql
 ```
 
-Now, finally, we have to get this file out into your OS filesystem.
+Now, finally, we have to get this file out into your OS filesystem. You can copy using the following command:
+
+`docker cp <containerId>:/file/path/within/container /host/path/target`
+
+Let's try it:
+
+```
+jonf@jonfhome:~/makeabilitylabwebsite$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED       STATUS      PORTS                      NAMES
+00496813ffb5   makeabilitylabwebsite-website   "./docker-entrypoint…"   2 weeks ago   Up 3 days   127.0.0.1:8571->8000/tcp   makeabilitylabwebsite-website-1
+fd509ce466df   postgres:16                     "docker-entrypoint.s…"   2 weeks ago   Up 3 days   0.0.0.0:6543->5432/tcp     makeabilitylabwebsite-db-1
+jonf@jonfhome:~/makeabilitylabwebsite$ docker cp fd509ce466df:/makeabilitylab-test-nov10.sql .
+Successfully copied 1.46MB to /home/jonf/makeabilitylabwebsite/.
+```
 
 ## With Makeability Lab Django and DB Running
 I already have a SQL dump that Matt made, so these notes are assuming you already have a dump.
